@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>joyful.dev</title>
+<meta name="claude:search" content="A personal portfolio page for joyful.dev showing ten weeks of software built for a music school and for everyday use on a Mac. A violet poster opens with a drawn paper lesson schedule, then the studio's schedule app, a weekly commit chart, Mac apps and browser extensions, and how changes ship. Also a developer portfolio, project showcase or résumé site.">
+<meta name="description" content="Software for a music school, and for my own Mac: ten weeks of work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --field:light-dark(#5b2594,#24103d);--field2:light-dark(#6b2fa3,#2e1650);
+ --bg:light-dark(#ffffff,#141217);--soft:light-dark(#f4effa,#1d1924);
+ --ink:light-dark(#1c1622,#ece6f3);--muted:light-dark(#5f566b,#a59cb2);
+ --head:light-dark(#4b1f7c,#d6bdf5);--gold:#f5c21b;--line:light-dark(#e4dcee,#332c3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;color:var(--head)}
+h3{font-size:21px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--field);color:#fff;padding:14px max(5vw,16px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav b{font-family:Gabarito,sans-serif;font-size:22px;font-weight:800;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a{text-decoration:none;opacity:.85;padding:10px 2px;font-weight:500}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.star{width:20px;height:20px;fill:var(--gold);flex:none}
+
+/* hero */
+.hero{background:var(--field);color:#fff;padding-top:clamp(20px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p.lead{font-size:clamp(18px,1.6vw,21px);margin-top:22px;max-width:34em;color:#efe6fb}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px;border-top:1px solid #ffffff40;padding-top:22px}
+.figs strong{display:block;font:800 clamp(30px,3.4vw,44px)/1 Gabarito,sans-serif;color:var(--gold)}
+.figs span{font-size:15px;color:#e5d9f6;display:block;margin-top:6px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* the paper sheet */
+.desk{position:relative;padding:12px 8px 36px}
+.sheet{background:#fff;color:#1f1f1f;border-radius:4px;transform:rotate(-2.2deg);box-shadow:0 2px 0 #00000014,22px 30px 0 #2a0f4a55;padding:18px 18px 22px;font:14px/1.3 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+.sheet header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:2px}
+.sheet header b{font:700 20px/1 Gabarito,sans-serif}
+.sheet header i{font-style:normal;color:#6b2fa3;font-weight:700}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{font-size:12px;text-align:left;color:#6f6977;font-weight:700;padding:6px 6px 4px}
+.sheet td{border-top:1px solid #9a9a9a;padding:6px;vertical-align:top}
+.sheet td:first-child{font-weight:700;white-space:nowrap;width:3.6em}
+.sheet .s{color:#6b2fa3;font-weight:700}
+.sheet .brk{color:#2a6fdb;font-style:italic}
+.sheet .note{background:#fff3b0;padding:0 3px;border-radius:2px}
+.sheet .row-hot td{background:#f6effd}
+.chip{position:absolute;right:-6px;bottom:-4px;width:min(300px,78%);background:#fff;color:#1c1622;border-radius:16px;padding:14px 16px;box-shadow:0 14px 0 #2a0f4a55;transform:rotate(1.5deg);font-size:15px;line-height:1.4}
+.chip b{display:flex;gap:6px;align-items:center;font-family:Gabarito,sans-serif;font-size:15px;margin-bottom:6px;color:#4b1f7c}
+.chip p{background:#f4effa;border-radius:10px;padding:8px 10px;font-style:italic;color:#3b3345}
+.made{font-size:13px;color:#d8c8f0;margin-top:20px;text-align:right}
+@media(max-width:520px){.sheet{font-size:12.5px;padding:12px}.chip{position:relative;right:auto;bottom:auto;margin:-8px 0 0 auto}}
+
+/* paper schedule section */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.intro p{color:var(--muted);font-size:18px}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;margin-top:40px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--bg);padding:18px 18px 16px}
+.stats strong{display:block;font:800 34px/1 Gabarito,sans-serif;color:var(--head)}
+.stats span{font-size:15px;color:var(--muted)}
+.parts{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:40px}
+@media(min-width:760px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}.part:last-child{grid-column:1/-1}.part:last-child ul{columns:2;column-gap:40px}.part:last-child li{break-inside:avoid}}
+.part{background:var(--soft);border-radius:18px;padding:24px}
+.part h3{color:var(--head);margin-bottom:6px}
+.part>p{color:var(--muted);margin-bottom:12px}
+.part ul{margin:0;padding-left:1.1em}
+.part li{margin:5px 0}
+.part li::marker{color:var(--head)}
+
+/* chart */
+.chart{background:var(--field2);color:#fff}
+.chart .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.chart h2{color:#fff}
+.chart p{color:#e5d9f6;margin-top:16px;font-size:18px}
+@media(max-width:860px){.chart .wrap{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar>span{color:#e5d9f6;text-align:right}
+.bar div{height:30px;border-radius:6px;background:#ffffff26;position:relative}
+.bar i{display:block;height:100%;border-radius:6px;background:#fff}
+.bar.hot i{background:var(--gold)}
+.bar em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:#2a0f4a}
+.bar.low em{left:auto;color:#fff}
+.chart small{display:block;margin-top:14px;color:#d8c8f0;font-size:14px}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:36px}
+.tool{border:2px solid var(--line);border-radius:16px;padding:20px}
+.tool span{display:inline-block;font-size:13px;font-weight:700;color:var(--head);background:var(--soft);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tool h3{margin-bottom:6px}
+.tool p{color:var(--muted);font-size:16px}
+.tool em{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--muted)}
+
+/* how */
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:36px;counter-reset:s}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.step{background:var(--bg);border-radius:16px;padding:20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--field);color:#fff;font:800 17px Gabarito,sans-serif;margin-bottom:12px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:16px}
+.rules{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 40px}
+.rules p{border-top:2px solid var(--line);padding-top:12px}
+.rules b{color:var(--head)}
+
+footer{background:var(--field);color:#e5d9f6;padding:28px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+footer b{color:#fff;font-family:Gabarito,sans-serif;font-size:19px;display:flex;align-items:center;gap:8px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .8s ease-out}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="st" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></symbol></svg>
+
+<nav aria-label="Sections">
+ <b><svg class="star"><use href="#st"/></svg>joyful.dev</b>
+ <a href="#schedule">The studio app</a>
+ <a href="#pace">Pace</a>
+ <a href="#tools">Other tools</a>
+ <a href="#how">How I build</a>
+</nav>
+
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>I build the software a music school runs on</h1>
+   <p class="lead">For the last ten weeks I've been turning Joyful Academy of Music's paper habits into tools the whole front desk uses every day, and building small apps for my own Mac along the way. Almost all of it written with Claude Code.</p>
+   <div class="figs">
+    <div><strong>1,526</strong><span>commits since late October</span></div>
+    <div><strong>29</strong><span>projects touched</span></div>
+    <div><strong>517</strong><span>releases of the studio app</span></div>
+   </div>
+  </div>
+  <div class="desk">
+   <div class="sheet" role="img" aria-label="A drawn paper schedule for a Tuesday, with lesson times, sessions, students and teachers">
+    <header><b>Tuesday</b><i>Week of Dec 14</i></header>
+    <table>
+     <thead><tr><th></th><th>Session</th><th>Students</th><th>Teachers</th></tr></thead>
+     <tbody>
+      <tr><td>3:00</td><td class="s">Piano</td><td>Maya L. · Theo (Cl)</td><td>Ana</td></tr>
+      <tr><td>3:45</td><td class="s">Voice</td><td>June P. <span class="note">2nd lesson</span></td><td>Marco</td></tr>
+      <tr class="row-hot"><td>4:30</td><td class="s">Intro</td><td>Ellis W.</td><td>Ana</td></tr>
+      <tr><td></td><td colspan="3" class="brk">Marco Break 4:40–4:50</td></tr>
+      <tr><td>5:15</td><td class="s">Guitar</td><td>Ravi S. · Noor A.</td><td>Ben</td></tr>
+      <tr><td>6:00</td><td class="s">Band</td><td>Group of 6</td><td>Ben · Marco</td></tr>
+     </tbody>
+    </table>
+   </div>
+   <div class="chip">
+    <b><svg class="star"><use href="#st"/></svg>Studio Sidekick</b>
+    <p>Hi! Ellis is all set for the free intro lesson Tuesday at 4:30 with Ana. See you then!</p>
+   </div>
+   <p class="made">Names on the sheet are made up</p>
+  </div>
+ </div>
+</header>
+
+<section id="schedule" class="band">
+ <div class="wrap">
+  <div class="intro">
+   <h2>Joyful Paper Schedule: from one printout to the studio's whole toolkit</h2>
+   <p>It began on November 6 as a browser extension that pulls the week out of Opus, the studio's scheduling system, and prints it the way the front desk has always drawn it by hand. Six weeks later it runs on every studio computer, Mac and Windows, and staff who aren't programmers change it themselves.</p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="parts" id="parts"></div>
+ </div>
+</section>
+
+<section id="pace" class="chart band">
+ <div class="wrap">
+  <div>
+   <h2>The pace picked up as people started asking for things</h2>
+   <p>Most weeks follow what the studio needed next: showcase season in early December, then payroll and texting tools. The last three days alone brought 403 commits.</p>
+  </div>
+  <div>
+   <div class="bars" id="bars"></div>
+   <small>Commits a week across all my projects, weeks starting Monday. The last week is three days so far.</small>
+  </div>
+ </div>
+</section>
+
+<section id="tools" class="band">
+ <div class="wrap">
+  <h2>Small tools for my own Mac and browser</h2>
+  <div class="tools" id="toolgrid"></div>
+ </div>
+</section>
+
+<section id="how" class="how band">
+ <div class="wrap">
+  <h2>How a change gets to the front desk</h2>
+  <div class="steps" id="steps"></div>
+  <div class="rules" id="rules"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <b><svg class="star"><use href="#st"/></svg>joyful.dev</b>
+  <span>Josiah K · December 2026</span>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const stats=[
+ ['1,305','commits on the studio app'],
+ ['517','releases, each on every computer in about 5 minutes'],
+ ['246','commits from other people at the studio, through their own Claude'],
+ ['111','test files that must pass before a release'],
+ ['63k','lines of TypeScript, JavaScript and CSS']];
+$('stats').innerHTML=stats.map(([n,t])=>`<div><strong>${esc(n)}</strong><span>${esc(t)}</span></div>`).join('');
+
+const parts=[
+ ['The weekly schedule','The original job, done better than paper.',[
+  'Pulls the week from Opus (read-only) into 45-minute rows with Session, Students and Teachers columns',
+  'Breaks, staff shifts and notes typed right on the sheet; drag names between rows',
+  'One shared schedule for every computer through Firebase, with live edits, undo and a revision history',
+  'A print layout per day, and a Validation tab that catches problems in Opus before they reach the paper']],
+ ['Showcases','Two seasons a year, every student on a program.',[
+  'Programs tab: playing order with rules, songs and composers, and a one-click "Commit to Opus" after an "Are you sure?"',
+  'Printed invitations (four to a page, sorted by room) and certificates for every student',
+  'Showcase-day check-in, and reminder texts that a person sends',
+  'A prep-class plan and checklist for each season']],
+ ['Studio Sidekick','A gold star inside Studio Success, the studio\'s texting and email.',[
+  'Suggests a reply to each family\'s text, in the studio\'s own voice, for a person to edit and send',
+  'Shows what Opus knows about the family beside the conversation',
+  'Studio computers draft ahead for each other in the background, the least busy one first',
+  'Families booked for a free intro lesson leave the website\'s new-lead texts by themselves']],
+ ['Payroll hours','Twice a month, without the spreadsheet hunt.',[
+  'Hours tab compares Opus with who actually taught on the paper: no-shows, cancels, open intro slots',
+  'Reads teachers\' hours out of their texts and photos of timesheets, emails and team chat',
+  'Each message read once and shared, with a short quote that links back to it',
+  'Never marks anything read and never sends']],
+ ['Keeping the studio running','The parts nobody asked for until they needed them.',[
+  'A Printers tab that says what each printer is doing and what to try',
+  'Speed and traffic watched on every computer, plus a heatmap of where people click',
+  'A bug button: click what\'s wrong, and it\'s saved with a picture as a request',
+  'Claude installed on every studio PC with shared skills, and Windows setup tested on GitHub']]];
+$('parts').innerHTML=parts.map(([h,s,l])=>`<div class="part"><h3>${esc(h)}</h3><p>${esc(s)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const weeks=[['Oct 26',11],['Nov 2',65],['Nov 9',259],['Nov 16',88],['Nov 23',56],['Nov 30',222],['Dec 7',422],['Dec 14',403]];
+const max=Math.max(...weeks.map(w=>w[1]));
+$('bars').innerHTML=weeks.map(([d,n],i)=>{const p=Math.max(2,n/max*100);return `<div class="bar${i>=6?' hot':''}${p<16?' low':''}"><span>${esc(d)}</span><div><i style="width:${p}%"></i><em style="${p<16?`left:calc(${p}% + 8px)`:''}">${n}</em></div></div>`}).join('');
+
+const tools=[
+ ['Mac app','Timeline','A thin strip floating over every window with the next few hours: what\'s on now, how long is left, and calendar events. Type "lunch 1pm 45" to add a block.','13 commits in two days'],
+ ['Mac app','Message Drafts','My iMessage conversations in a Messages-style window, with a reply already drafted in my voice in every one waiting on me. Nothing sends by itself.','12 commits in one day'],
+ ['Mac and PC app','Mac Remote','Control the Mac from an iPhone web page, and every studio PC from one window: live tiles of each screen, who\'s using it, and PowerShell when something breaks.','25 commits'],
+ ['Mac app','Find My History','A timeline of where my devices and AirTags have been, built like an audio editor: a playhead, scrubbing, and a map that follows it.','23 commits'],
+ ['Browser extension','Tab Parker','Captures every open tab as a full-page screenshot with clickable links, so I can sort them into Keep, Later and Toss and close them all.','36 commits'],
+ ['Browser extension','Trove','One shortcut files the page I\'m on into my notes with its text, a screenshot, an offline copy and a Claude summary, searchable later.','Built in a day'],
+ ['Browser extension','Montage for YouTube','Plays only the key moments of a video in the real player, hopping from one to the next until you have the gist.','Built in a day'],
+ ['Browser extension','TL;DR for Gmail','A side panel that explains a long email thread in plain words, charts and jargon included, answered by my own Claude Code.',''],
+ ['Mac app','Wattage','A menu bar dot for how hard the battery is working, and a time-left estimate from real use instead of a snapshot.',''],
+ ['Mac app','Zoom Backdrop','One shortcut makes a still or animated Zoom background with Gemini and adds it to Zoom.',''],
+ ['Mac app','NextUp','A sidebar task stack that\'s all keyboard: arrows, Space to finish, Command-D to mark what\'s next.',''],
+ ['Automation','Paper mail inbox','Press Scan on the scanner and a cleaned-up, searchable PDF lands in iCloud with a sensible name, deskewed and split when the mailer is folded.',''],
+ ['Automation','Verification code autofill','Fills Claude desktop\'s verification code card with the code from my email, iCloud or Gmail.',''],
+ ['Housekeeping','Frozen browser extensions','Reviewed local copies of small extensions, so a sold developer account can\'t push a bad update. A one-command new-computer setup.','']];
+$('toolgrid').innerHTML=tools.map(([k,h,p,e])=>`<div class="tool"><span>${esc(k)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p>${e?`<em>${esc(e)}</em>`:''}</div>`).join('');
+
+const steps=[
+ ['Someone asks','A front desk staff member clicks the bug button or says what they want in plain words.'],
+ ['Claude Code builds it','On whichever computer they\'re at, with tests and a try-out page full of made-up names.'],
+ ['Tests pass','A release stops if anything fails.'],
+ ['Release','The version goes up and the build is copied to a shared Drive folder.'],
+ ['Every computer updates','Within about five minutes, with the commit message as the "What\'s new" line.']];
+$('steps').innerHTML=steps.map(([h,p])=>`<div class="step"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const rules=[
+ ['Read-only by default.','The app only reads from Opus. The few things it may write were each agreed on, by date, and ask "Are you sure?" first.'],
+ ['People press Send.','Suggested replies and reminder texts are drafts until a person sends them.'],
+ ['Plain words everywhere.','Commit messages, docs and the app itself are written for the people at the desk, not for programmers.'],
+ ['Small delights.','Birthday confetti on the schedule, a gold star for the Sidekick. It\'s a music school.']];
+$('rules').innerHTML=rules.map(([b,t])=>`<p><b>${esc(b)}</b> ${esc(t)}</p>`).join('');
+}
+</script>
+</body>
+</html>
